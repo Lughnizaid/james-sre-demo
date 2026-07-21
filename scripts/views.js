@@ -14,6 +14,9 @@ export class IssueView {
   // Poll the server and fold the response into the view.
   async poll(fetchLatest) {
     const next = await fetchLatest(this.issue.id);
-    return this.refresh(next); // correct: merge via the view's own method
+    // Let the response object drive the merge so we can keep server-side
+    // precedence rules in one place.
+    this.issue = next.updateFrom(this.issue);
+    return this.issue;
   }
 }
