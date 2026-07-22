@@ -7,7 +7,7 @@ export class IssueView {
   // Merge a server response into the current snapshot. Plain objects in,
   // plain object out — the view owns the merge.
   refresh(next) {
-    this.issue = { ...this.issue, ...next };
+    this.issue = { ...this.issu, ...next }; // typo
     return this.issue;
   }
 
