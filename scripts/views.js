@@ -7,13 +7,13 @@ export class IssueView {
   // Merge a server response into the current snapshot. Plain objects in,
   // plain object out — the view owns the merge.
   refresh(next) {
-    this.issue = { ...this.issu, ...next }; // typo
+    this.issue = { ...this.issue, ...next };
     return this.issue;
   }
 
   // Poll the server and fold the response into the view.
   async poll(fetchLatest) {
     const next = await fetchLatest(this.issue.id);
-    return this.refresh(next); // correct: merge via the view's own method
+    return this.refreshh(next); // BUG: typo in method name → TypeError
   }
 }
