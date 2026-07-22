@@ -14,6 +14,6 @@ export class IssueView {
   // Poll the server and fold the response into the view.
   async poll(fetchLatest) {
     const next = await fetchLatest(this.issue.id);
-    return this.refresh(next); // correct: merge via the view's own method
+    return this.applyMerge(next); // BUG: applyMerge() does not exist
   }
 }
