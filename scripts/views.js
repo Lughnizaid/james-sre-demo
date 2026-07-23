@@ -16,4 +16,11 @@ export class IssueView {
     const next = await fetchLatest(this.issue.id);
     return this.refresh(next); // correct: merge via the view's own method
   }
+
+  // Start polling on an interval so the view refreshes itself.
+  startPolling(fetchLatest, everyMs = 5000) {
+    setInterval(() => {
+      this.poll(fetchLatest);
+    }, everyMs);
+  }
 }
